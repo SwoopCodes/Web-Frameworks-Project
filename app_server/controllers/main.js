@@ -1,4 +1,6 @@
 const axios = require('axios');
+const passport = require('passport');
+const User = require('../models/users');
 
 /* Login details are read from the environment, not hard-coded in source. */
 try { require('dotenv').config(); } catch (_) { /* dotenv not installed; rely on process.env */ }
@@ -52,9 +54,35 @@ const register = function(req, res){
   res.render('register', { title: 'Register' });
 };
 
+/* POST register */
+const registerUser = async function(req, res){
+  try {
+    const username = req.body.username;
+    const password = req.body.password;
+    if (!username) {
+      req.flash('error', 'Username is required');
+      res.redirect('/register');
+      return;
+    }
+    if (!password || password.length < 8) {
+      req.flash('error', 'Password must be at least 8 characters');
+      res.redirect('/register');
+      return;
+    }
+    await User.register(new User({ username: username }), password);
+    passport.authenticate('local')(req, res, function() {
+      res.redirect('/dashboard');
+    });
+  } catch (error) {
+    req.flash('error', error.message);
+    res.redirect('/register');
+  }
+};
+
 module.exports = {
   index,
   login,
   dashboard,
-  register
+  register,
+  registerUser
 };
