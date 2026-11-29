@@ -1,0 +1,15 @@
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark
+  .container-fluid
+    a.navbar-brand(href='/dashboard') Car Builds
+    ul.navbar-nav.me-auto
+      li.nav-item
+        a.nav-link.active(href='/dashboard') Home
+      if user
+        li.nav-item
+          a.nav-link(href='/logout') Log out
+      else
+        li.nav-item
+          a.nav-link(href='/login') Login
+        li.nav-item
+          a.nav-link(href='/register') Register
+    a.btn.btn-outline-light(href='/about') About

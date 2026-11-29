@@ -1,15 +1,6 @@
 extends layout
 
 block content
-  nav.navbar.navbar-expand.navbar-dark.bg-dark
-    .container-fluid
-      span.navbar-brand Car Builds
-      ul.navbar-nav.me-auto
-        li.nav-item
-          a.nav-link.active(href='/dashboard') Home
-        li.nav-item
-          a.nav-link(href='/about') About
-      a.btn.btn-outline-light(href='/logout') Log out
   .container.py-4
     if user
       p.text-white-50 Welcome, #{user.username}
