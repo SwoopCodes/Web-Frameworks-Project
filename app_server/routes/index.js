@@ -12,5 +12,6 @@ router.get('/dashboard', ctrlMain.dashboard);
 /* GET register page. */
 router.get('/register', ctrlMain.register);
 router.post('/register', ctrlMain.registerUser);
+router.get('/logout', ctrlMain.logout);
 module.exports = router;
 
