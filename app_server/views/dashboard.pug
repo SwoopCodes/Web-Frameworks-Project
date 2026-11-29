@@ -11,6 +11,8 @@ block content
           a.nav-link(href='/about') About
       a.btn.btn-outline-light(href='/logout') Log out
   .container.py-4
+    if user
+      p.text-white-50 Welcome, #{user.username}
     h1.mb-4 Browse Builds
     if error_msg
       .alert.alert-danger(role='alert')= error_msg

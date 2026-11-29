@@ -44,6 +44,10 @@ app.use(function(req, res, next) {
   res.locals.error = req.flash('error');
   next();
 });
+app.use(function(req, res, next) {
+  res.locals.user = req.user;
+  next();
+});
 passport.use(new LocalStrategy(User.authenticate()));
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
