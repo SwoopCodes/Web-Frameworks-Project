@@ -2,33 +2,13 @@ const axios = require('axios');
 const passport = require('passport');
 const User = require('../models/users');
 
-/* Login details are read from the environment, not hard-coded in source. */
-try { require('dotenv').config(); } catch (_) { /* dotenv not installed; rely on process.env */ }
-
-const mockUser = {
-  username: process.env.APP_USERNAME,
-  password: process.env.APP_PASSWORD
-};
-if (!mockUser.username || !mockUser.password) {
-  throw new Error('APP_USERNAME and APP_PASSWORD environment variables must be set for login.');
-}
-
 const getApiUrl = function(req) {
   return req.protocol + '://' + req.get('host') + '/api';
 };
 
-/* GET home page */
-const index = function(req, res){
-  res.render('login', { title: 'Login' });
-};
-
-/* POST login */
+/* GET login page */
 const login = function(req, res){
-  if (req.body.username === mockUser.username && req.body.password === mockUser.password) {
-    res.redirect('/dashboard');
-  } else {
-    res.render('login', { title: 'Login', error: 'Incorrect username or password' });
-  }
+  res.render('login', { title: 'Login' });
 };
 
 /* GET dashboard page */
@@ -80,7 +60,6 @@ const registerUser = async function(req, res){
 };
 
 module.exports = {
-  index,
   login,
   dashboard,
   register,
