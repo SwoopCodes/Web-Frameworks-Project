@@ -1,0 +1,24 @@
+<div class="container pb-5">
+  <h2>Builds from the API</h2>
+  @if (error_msg) {
+    <div class="alert alert-danger">{{ error_msg }}</div>
+  }
+  <div class="row">
+    @for (build of builds; track build._id) {
+      <div class="col-12 col-md-6 col-lg-4 mb-4">
+        <div class="card h-100">
+          <div class="card-body">
+            <h5 class="card-title">{{ build.carTitle }}</h5>
+            <p class="card-text">Owner: {{ build.owner }}</p>
+            <p class="card-text">Category: {{ build.category }}</p>
+            <ul>
+              @for (modification of build.modifications; track $index) {
+                <li>{{ modification }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
