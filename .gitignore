@@ -64,3 +64,6 @@ typings/
 app_public/build
 app_public/node_modules
 app_public/.angular
+
+# SSL certificate and key
+sslcert/

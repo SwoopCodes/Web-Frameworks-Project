@@ -10,6 +10,8 @@ const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const User = require('./app_server/models/users');
 const flash = require('connect-flash');
+const fs = require('fs');
+const https = require('https');
 
 const indexRouter = require('./app_server/routes/index');
 const usersRouter = require('./app_server/routes/users');
@@ -75,5 +77,17 @@ app.use(function(err, req, res, next) {
   res.status(err.status || 500);
   res.render('error');
 });
+
+const keyPath = path.join(__dirname, 'sslcert', 'key.pem');
+const certPath = path.join(__dirname, 'sslcert', 'cert.pem');
+if (fs.existsSync(keyPath) && fs.existsSync(certPath)) {
+  const credentials = {
+    key: fs.readFileSync(keyPath),
+    cert: fs.readFileSync(certPath)
+  };
+  https.createServer(credentials, app).listen(8443, function() {
+    console.log('HTTPS server running at https://localhost:8443');
+  });
+}
 
 module.exports = app;
