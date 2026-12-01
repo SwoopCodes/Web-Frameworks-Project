@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{baseUrl}}/api/builds"
+method: POST
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 405", () => pm.response.to.have.status(405));
+    language: text/javascript
+order: 1600

@@ -1,0 +1,18 @@
+$kind: http-request
+url: "{{baseUrl}}/api/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "postmanuser",
+      "password": "postmanpass123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status code is 201 (created) or 409 (already exists)", () => pm.expect([201, 409]).to.include(pm.response.code));
+    language: text/javascript
+order: 1900
