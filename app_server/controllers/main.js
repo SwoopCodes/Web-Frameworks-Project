@@ -2,9 +2,12 @@ const axios = require('axios');
 const passport = require('passport');
 const User = require('../models/users');
 
-const getApiUrl = function(req) {
-  return req.protocol + '://' + req.get('host') + '/api';
+var apiOptions = {
+  server: 'http://localhost:3000'
 };
+if (process.env.NODE_ENV === 'production') {
+  apiOptions.server = 'https://REPLACE-WITH-MY-RENDER-URL.onrender.com';
+}
 
 /* GET login page */
 const login = function(req, res){
@@ -17,7 +20,7 @@ const dashboard = async function(req, res){
   let builds = [];
   let error_msg = '';
   try {
-    const response = await axios.get(getApiUrl(req) + '/builds');
+    const response = await axios.get(apiOptions.server + '/api/builds');
     builds = response.data;
   } catch (err) {
     if (err.response) {
